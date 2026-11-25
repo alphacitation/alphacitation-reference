@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "alphacitation",
+  "displayName": "AlphaCitation",
+  "version": "1.0.0",
+  "description": "Look up medicine evidence: approvals, authorised uses and labels, each traced to its source.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Is Zepbound FDA-approved for obstructive sleep apnea?",
+    "Is tirzepatide approved for weight management in the EU?",
+    "What did Zepbound's FDA label say about its boxed warning on 15 January 2025?"
+  ],
+  "author": {
+    "name": "AlphaCitation",
+    "url": "https://alphacitation.com"
+  },
+  "homepage": "https://alphacitation.com/reference",
+  "repository": "https://github.com/alphacitation/alphacitation-reference",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "medicines",
+    "drug approvals",
+    "drug labels",
+    "regulatory",
+    "FDA",
+    "EMA",
+    "evidence",
+    "healthcare"
+  ]
+}
