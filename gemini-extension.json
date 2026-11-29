@@ -1,7 +1,7 @@
 {
   "name": "alphacitation-reference",
-  "version": "1.0.0",
-  "description": "Is a medicine approved in a market? US, EU/EEA regulators; others not settled. Not medical advice.",
+  "version": "1.0.1",
+  "description": "Is a drug FDA-approved or centrally authorised in the EU, and what did its label say on a given date? Answers cite FDA and European Commission records and say so when they cannot settle a claim.",
   "mcpServers": {
     "alphacitation": {
       "httpUrl": "https://alphacitation.com/api/v1/reference/mcp"

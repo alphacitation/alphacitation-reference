@@ -1,7 +1,11 @@
-# AlphaCitation reference lookup
+# AlphaCitation | Drug Approval & Label Verification
 
-**Is a medicine approved in a market?** This MCP server answers that, for one medicine, one market and one date, from the
-regulator's record where one is held. It is open: no sign-in, no key and no fee.
+Verify drug approval, registration and approved-use claims by brand, market and date. Read US FDA and EU labels. Get the regulator's sources,
+material restrictions, and explicit unresolved findings.
+
+**Look up medicine evidence.** AlphaCitation is an evidence layer for medicine claims: it checks regulatory approvals and authorised
+uses against the evidence governing each market and date, with traceable sources, material restrictions, and explicit uncertainty
+where the evidence cannot settle a claim. This MCP server is open: no sign-in, no key and no fee.
 
 - MCP endpoint (Streamable HTTP, no authentication): `https://alphacitation.com/api/v1/reference/mcp`
 - Registry name: `com.alphacitation/reference`
@@ -11,28 +15,30 @@ This repository holds no code. It holds this description, the Gemini CLI extensi
 
 ## What it answers
 
-The `lookup_medicine_evidence` tool takes:
-- a medicine, by brand or active substance;
-- a market, as an ISO country code or EU;
-- whether you are asking if it is registered or authorised (P1), or authorised for a listed indication (P2);
+An assistant connected to it takes three actions.
+
+`check_drug_approval` answers "Is this drug approved here?" and "Is it approved for this use?", today or on a past date. It takes:
+- the medicine, by brand or active substance;
+- the market;
+- optionally, the use asked about, in plain words with every qualifier, such as the age group, stage or combination (left out, the
+  question is whether the drug is approved at all);
 - optionally, a date (today, UTC, if left out; never a future date).
 
-It answers with:
-- a status: settled, settling_record_identified, supported_attested, reference_only or unresolved;
-- the record that settles the claim where one is held, with its pointer URL;
-- where that market's label differs from the US and EU labels;
-- what remains unresolved.
+The answer gives the record it rests on and its address, any material restriction, and what remains unresolved. Unresolved means the
+claim could not be verified, never that the drug is not approved. Every answer names one next step: relay it, ask the same question
+again later, read the label section named, follow the referral to the authority, or stop. The claim is kept as asked: a use that does not match
+one listed condition exactly is unresolved, and a nearby listed condition is named only as answering itself, never in the claim's
+place. Sending `"response": "compact"` returns only the claim, verdict, restrictions, source, date and next step, with a link to the
+full evidence.
 
-An unresolved answer means unknown, never false.
+`read_drug_label_fda_eu` answers "What does the label say?": what a named product's FDA label or EU summary of product
+characteristics states on approved uses, dosage, contraindications, the boxed warning, warnings, pregnancy or another named section,
+today or on a past date, in the label's own words with its section, version, date and address.
 
-Where records come from:
-- **US:** the US prescribing information on DailyMed, as submitted to the FDA.
-- **EU and EEA:** the European Commission's records, for centrally authorised medicines.
-- **Elsewhere:** the answer names the regulator where one is identified, and lists US and EU labels as references only. The claim is unresolved there, or supported, never settled, by an authorisation holder's own label.
+`lookup_precedent_ruling` answers "What was ruled in ACPREC-YYYY-NNNN?": one numbered AlphaCitation ruling on an evidence conflict,
+shown with the current record for its medicine, market and date. A ruling is not evidence and decides no claim today.
 
-A second tool, `lookup_precedent_ruling`, returns one numbered AlphaCitation ruling on an evidence conflict (ACPREC-YYYY-NNNN), with a
-fresh lookup of the current record where the ruling names a medicine, market and date. A ruling is not evidence and decides no claim
-today.
+`lookup_medicine_evidence`, `check_medicine_approval` and `check_drug_approval_fda_eu` remain as compatibility aliases of `check_drug_approval` and answer exactly as it does.
 
 ## Connect it
 
@@ -70,13 +76,19 @@ as a plugin.
 
 - Is Mounjaro approved in the United States today?
 - Is Wegovy authorised in the EU for weight management? Cite the record.
-- Is Mounjaro registered in the United Arab Emirates, and what is still unresolved?
+- What did Zepbound's FDA label say about its boxed warning on 15 January 2025?
 
 ## Limits
 
 - Read-only.
 - Up to 240 requests an hour from one address; an optional free API key raises the limit.
 - One medicine, one market and one question per request. No listing, search or bulk access.
+- The MCP server and the reference lookup are free and need no key. On the Claim Check API, a failed request, a failure of ours, a
+  market outside the validated scope and an unresolved result with no qualifying source are never charged, and a retry with the same
+  Idempotency-Key and body within 24 hours is never charged again.
+- From 11 December 2026, many claims can be checked in one request with the paid claim check (`check_claims`, on the authenticated
+  customer MCP server at `https://alphacitation.com/api/v1/mcp`), which has a free monthly allowance. This open server answers one
+  claim per request.
 - Answers are regulatory information, not medical advice.
 - An answer is AlphaCitation's assessment of the record it cites, for one claim, market and date. It is not an independent verification
   of the claim.
