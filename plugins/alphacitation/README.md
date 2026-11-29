@@ -8,7 +8,7 @@ An evidence layer for medicine claims. AlphaCitation checks regulatory approvals
 
 An assistant connected to it takes three actions.
 
-check_drug_approval_fda_eu answers "Is this drug approved here?" and "Is it approved for this use?", today or on a past date. It takes the medicine (brand or active substance), the market and, optionally, the use asked about in plain words with every qualifier, such as the age group, stage or combination. The answer gives the record it rests on, any material restriction, and what remains unresolved. Unresolved means the claim could not be verified, never that the drug is not approved; a use that does not match one listed condition exactly is answered as unresolved, with the closest listed conditions to ask about instead.
+check_drug_approval answers "Is this drug approved here?" and "Is it approved for this use?", today or on a past date. It takes the medicine (brand or active substance), the market and, optionally, the use asked about in plain words with every qualifier, such as the age group, stage or combination. The answer gives the record it rests on, any material restriction and one next step: relay it, ask again later, read the label section named, follow the referral to the authority, or stop. The claim is always kept as asked: a use the record does not settle exactly is unresolved, never "not approved", and a nearby listed condition is named only as answering itself.
 
 read_drug_label_fda_eu answers "What does the label say?": what a named product's FDA label or EU summary of product characteristics states on approved uses, dosage, contraindications, warnings, pregnancy or another named section, today or on a past date, in the label's own words with its section, version, date and address.
 
@@ -18,7 +18,7 @@ Read-only; no sign-in or key. Answers are regulatory information, not medical ad
 
 ## Technical notes
 
-- lookup_medicine_evidence remains as a compatibility alias of check_drug_approval_fda_eu and answers exactly as before.
+- lookup_medicine_evidence, check_medicine_approval and check_drug_approval_fda_eu remain as unlisted compatibility aliases of check_drug_approval and answer exactly as it does.
 
 ## Connection
 
