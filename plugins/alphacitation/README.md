@@ -4,7 +4,7 @@ Look up medicine evidence: approvals, authorised uses and labels, each traced to
 
 ## What it does
 
-An evidence layer for medicine claims. AlphaCitation checks regulatory approvals and authorised uses against the evidence governing each market and date, with traceable sources, material restrictions, and explicit uncertainty where the evidence cannot settle a claim.
+An evidence layer for medicine claims. Verify drug approval, registration and approved-use claims by brand, market and date. Registration is checked against each market's own regulator record where one is held: the FDA's, the European Commission's and national registers, Health Canada's and the United Arab Emirates' among them. Approved uses are verified where the governing product information is held, US FDA labels and EU summaries of product characteristics among it. Each answer gives the regulator's source, with its section, version and date, every material restriction, and an explicit unresolved finding where the record does not settle the claim; where no record is held, it names the market's regulator as the route to verification.
 
 An assistant connected to it takes three actions.
 
@@ -27,6 +27,8 @@ The plugin connects Antigravity to AlphaCitation's remote MCP server (Streamable
 ## Example prompts
 
 - Is Zepbound FDA-approved for obstructive sleep apnea?
+- Is Mounjaro registered in the United Arab Emirates?
+- Is Rybelsus approved in Canada?
 - Is tirzepatide approved for weight management in the EU?
 - What did Zepbound's FDA label say about its boxed warning on 15 January 2025?
 

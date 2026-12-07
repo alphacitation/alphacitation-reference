@@ -1,13 +1,12 @@
 # AlphaCitation | Drug Approval & Label Verification
 
-Verify drug approval, registration and approved-use claims by brand, market and date. Read US FDA and EU labels. Get the regulator's sources,
-material restrictions, and explicit unresolved findings.
+Verify drug approval, registration and approved-use claims by brand, market and date. Registration is checked against each market's own regulator record where one is held: the FDA's, the European Commission's and national registers, Health Canada's and the United Arab Emirates' among them. Approved uses are verified where the governing product information is held, US FDA labels and EU summaries of product characteristics among it. Each answer gives the regulator's source, with its section, version and date, every material restriction, and an explicit unresolved finding where the record does not settle the claim; where no record is held, it names the market's regulator as the route to verification.
 
 **Look up medicine evidence.** AlphaCitation is an evidence layer for medicine claims: it checks regulatory approvals and authorised
 uses against the evidence governing each market and date, with traceable sources, material restrictions, and explicit uncertainty
 where the evidence cannot settle a claim. This MCP server is open: no sign-in, no key and no fee.
 
-- MCP endpoint (Streamable HTTP, no authentication): `https://alphacitation.com/api/v1/reference/mcp`
+- MCP server URL (Streamable HTTP, no sign-in or key required): `https://alphacitation.com/api/v1/reference/mcp`
 - Registry name: `com.alphacitation/reference`
 - Documentation: https://alphacitation.com/reference#mcp
 
@@ -38,7 +37,7 @@ today or on a past date, in the label's own words with its section, version, dat
 `lookup_precedent_ruling` answers "What was ruled in ACPREC-YYYY-NNNN?": one numbered AlphaCitation ruling on an evidence conflict,
 shown with the current record for its medicine, market and date. A ruling is not evidence and decides no claim today.
 
-`lookup_medicine_evidence`, `check_medicine_approval` and `check_drug_approval_fda_eu` remain as compatibility aliases of `check_drug_approval` and answer exactly as it does.
+`lookup_medicine_evidence`, `check_medicine_approval` and `check_drug_approval_fda_eu` remain as unlisted compatibility aliases of `check_drug_approval` and answer exactly as it does.
 
 ## Connect it
 
@@ -69,21 +68,23 @@ gemini extensions install https://github.com/alphacitation/alphacitation-referen
 ```
 
 **ChatGPT (on the web, where your plan and workspace allow custom MCP servers):** go to chatgpt.com/plugins, choose the plus button,
-then "Add custom MCP server". Name it AlphaCitation, paste the endpoint above as the server URL, choose no authentication and create it
+then "Add custom MCP server". Name it AlphaCitation, paste the server URL above, choose no authentication and create it
 as a plugin.
 
 ## Example prompts
 
-- Is Mounjaro approved in the United States today?
-- Is Wegovy authorised in the EU for weight management? Cite the record.
+- Is Zepbound FDA-approved for obstructive sleep apnea?
+- Is Mounjaro registered in the United Arab Emirates?
+- Is Rybelsus approved in Canada?
+- Is tirzepatide approved for weight management in the EU?
 - What did Zepbound's FDA label say about its boxed warning on 15 January 2025?
 
 ## Limits
 
 - Read-only.
-- Up to 240 requests an hour from one address; an optional free API key raises the limit.
+- Up to 240 requests an hour from one address; an optional free key raises the limit.
 - One medicine, one market and one question per request. No listing, search or bulk access.
-- The MCP server and the reference lookup are free and need no key. On the Claim Check API, a failed request, a failure of ours, a
+- The MCP server and the reference lookup are free and need no key. On Claim Check, a failed request, a failure of ours, a
   market outside the validated scope and an unresolved result with no qualifying source are never charged, and a retry with the same
   Idempotency-Key and body within 24 hours is never charged again.
 - From 11 December 2026, many claims can be checked in one request with the paid claim check (`check_claims`, on the authenticated
@@ -93,7 +94,7 @@ as a plugin.
 - An answer is AlphaCitation's assessment of the record it cites, for one claim, market and date. It is not an independent verification
   of the claim.
 
-The same lookup is a REST API with an OpenAPI document: https://alphacitation.com/api/v1/reference/openapi.json
+The same lookup answers a plain HTTPS request at https://alphacitation.com/api/v1/reference/lookup, described by an OpenAPI document: https://alphacitation.com/api/v1/reference/openapi.json
 
 ## Links
 
