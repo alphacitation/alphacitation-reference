@@ -24,6 +24,8 @@ Read-only; no sign-in or key. Answers are regulatory information, not medical ad
 
 The plugin connects Antigravity to AlphaCitation's remote MCP server (Streamable HTTP; no sign-in or key required): https://alphacitation.com/api/v1/reference/mcp
 
+Install it with `agy plugin install https://github.com/alphacitation/alphacitation-reference`, or add the server on its own with `agy mcp add --type http alphacitation https://alphacitation.com/api/v1/reference/mcp`. If Antigravity offers to authenticate this server, that is not needed: the server answers without sign-in or a key.
+
 ## Example prompts
 
 - Is Zepbound FDA-approved for obstructive sleep apnea?

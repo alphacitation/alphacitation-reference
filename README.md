@@ -10,7 +10,7 @@ where the evidence cannot settle a claim. This MCP server is open: no sign-in, n
 - Registry name: `com.alphacitation/reference`
 - Documentation: https://alphacitation.com/reference#mcp
 
-This repository holds no code. It holds this description, the Gemini CLI extension manifest and the licence for this text.
+This repository holds no code. It holds this description, the Gemini CLI extension manifest, the Antigravity plugin manifest with its MCP server configuration and logo, and the licence for this text.
 
 ## What it answers
 
@@ -66,6 +66,15 @@ claude mcp add --transport http alphacitation https://alphacitation.com/api/v1/r
 ```
 gemini extensions install https://github.com/alphacitation/alphacitation-reference
 ```
+
+**Google Antigravity (CLI, IDE or app):** install the plugin from this repository:
+
+```
+agy plugin install https://github.com/alphacitation/alphacitation-reference
+```
+
+Or add the server on its own: `agy mcp add --type http alphacitation https://alphacitation.com/api/v1/reference/mcp`. It needs no
+sign-in or key. If Antigravity offers to authenticate this server, that is not needed: the server answers without sign-in or a key.
 
 **ChatGPT (on the web, where your plan and workspace allow custom MCP servers):** go to chatgpt.com/plugins, choose the plus button,
 then "Add custom MCP server". Name it AlphaCitation, paste the server URL above, choose no authentication and create it

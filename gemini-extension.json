@@ -1,6 +1,6 @@
 {
   "name": "alphacitation-reference",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Is a drug approved in the US, the EU, Canada, the UAE or another market, and what did its FDA or EU label say on a date? Answers cite the regulator's own record and say when it cannot settle a claim.",
   "mcpServers": {
     "alphacitation": {

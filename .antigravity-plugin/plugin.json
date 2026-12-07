@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "alphacitation",
+  "displayName": "AlphaCitation",
+  "version": "1.0.3",
+  "description": "Is a drug approved in the US, the EU, Canada, the UAE or another market, and what did its FDA or EU label say on a date? Answers cite the regulator's own record and say when it cannot settle a claim.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Is Mounjaro registered in the United Arab Emirates?",
+    "Is Rybelsus approved in Canada?",
+    "What did Zepbound's FDA label say about its boxed warning on 15 January 2025?"
+  ],
+  "author": {
+    "name": "AlphaCitation",
+    "url": "https://alphacitation.com"
+  },
+  "homepage": "https://alphacitation.com/reference",
+  "repository": "https://github.com/alphacitation/alphacitation-reference",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "medicines",
+    "drug approvals",
+    "drug labels",
+    "regulatory",
+    "fda",
+    "ema",
+    "evidence",
+    "healthcare"
+  ]
+}
